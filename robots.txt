@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# AI-tailored landing is reached only via the AI résumé link; keep it out of search.
+Disallow: /ai
