@@ -54,7 +54,12 @@ export const aiWork: typeof work = {
   heading: "AI systems I've built.",
   subhead:
     "A self-serve generative BI platform and a Bosch-sponsored multimodal extraction agent, with a shipped product and an agentic roadmap behind them.",
-  flagships: work.flagships, // plainsight, capstone (Bosch EIA)
+  // plainsight (links to its case study), capstone (Bosch EIA)
+  flagships: work.flagships.map((p) =>
+    p.id === "plainsight"
+      ? { ...p, href: "/ai/plainsight", locked: false, linkLabel: "Read the case study" }
+      : p
+  ),
   more: work.more.filter((p) => p.id === "arcus"),
 };
 
