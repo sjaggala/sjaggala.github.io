@@ -270,39 +270,3 @@
   }
 }
 
-
-/* Résumé CTA under the role cards: durable highlights live on the page, the
-   full role-tailored detail lives in the downloadable résumés (3 versions). */
-.xp__resume-cta {
-  margin-top: var(--sp-6);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-4);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: var(--sp-5) var(--sp-6);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-}
-.xp__resume-text {
-  margin: 0;
-  max-width: 52ch;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-/* Render the shared ResumeMenu (ghost) as an inline, auto-width button here
-   rather than the full-width mobile-nav treatment. */
-.xp__resume-cta .xp__resume-menu {
-  display: inline-flex;
-  width: auto;
-  flex-shrink: 0;
-}
-.xp__resume-cta .xp__resume-menu .rm__btn {
-  width: auto;
-}
-.xp__resume-cta .xp__resume-menu .rm__menu {
-  width: 288px;
-  max-width: 100%;
-}

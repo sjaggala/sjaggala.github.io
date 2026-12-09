@@ -33,7 +33,6 @@ export const experience: {
   eyebrow: string;
   heading: string;
   subhead: string;
-  resumeCta: string;
   roles: Role[];
   education: Education[];
   awards: Award[];
@@ -43,8 +42,6 @@ export const experience: {
   heading: "Seven years behind enterprise analytics.",
   subhead:
     "Data and BI engineering across retail, manufacturing, finance, and supply chain. The short version is below; the full story is in the résumé.",
-  resumeCta:
-    "These are the highlights. For the full detail tuned to your role, download the résumé that matches the opening.",
   roles: [
     {
       company: "University of Illinois Chicago",
