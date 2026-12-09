@@ -41,19 +41,19 @@ function ServiceIcon({ name }: { name: ServiceItem["icon"] }) {
   );
 }
 
-export default function WhatIDo() {
+export default function WhatIDo({ data = whatIDo }: { data?: typeof whatIDo }) {
   useReveal();
   return (
     <section id="services" className="wid section--tint">
       <div className="container">
         <div className="wid__head reveal">
-          <span className="eyebrow">{whatIDo.eyebrow}</span>
-          <h2 className="wid__title">{whatIDo.heading}</h2>
-          <p className="wid__lead">{whatIDo.subhead}</p>
+          <span className="eyebrow">{data.eyebrow}</span>
+          <h2 className="wid__title">{data.heading}</h2>
+          <p className="wid__lead">{data.subhead}</p>
         </div>
 
         <ul className="wid__grid" role="list">
-          {whatIDo.items.map((item, i) => (
+          {data.items.map((item, i) => (
             <li
               key={item.id}
               className="wid__card reveal"

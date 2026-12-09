@@ -7,17 +7,27 @@ import "./Experience.css";
 const LOGO_TIERS: LogoTiers = { wide: 26, mid: 32, compact: 38 };
 const EDU_TIERS: LogoTiers = { wide: 34, mid: 40, compact: 44 };
 
-export default function Experience() {
+/* The section header (eyebrow/heading/subhead) is overridable so the AI landing
+   can reframe the same role cards with an AI-first framing. */
+export type ExperienceHead = { eyebrow?: string; heading?: string; subhead?: string };
+
+export default function Experience({ content }: { content?: ExperienceHead } = {}) {
   useReveal();
   useNormalizeLogos(".xp__logo", LOGO_TIERS);
   useNormalizeLogos(".xp__edu-img", EDU_TIERS);
+  const head = {
+    eyebrow: experience.eyebrow,
+    heading: experience.heading,
+    subhead: experience.subhead,
+    ...content,
+  };
   return (
     <section id="experience" className="xp">
       <div className="container">
         <div className="xp__head reveal">
-          <span className="eyebrow">{experience.eyebrow}</span>
-          <h2 className="xp__title">{experience.heading}</h2>
-          <p className="xp__lead">{experience.subhead}</p>
+          <span className="eyebrow">{head.eyebrow}</span>
+          <h2 className="xp__title">{head.heading}</h2>
+          <p className="xp__lead">{head.subhead}</p>
         </div>
 
         <div className="xp__roles">
