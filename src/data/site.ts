@@ -6,15 +6,15 @@ export const site = {
   name: "Sravan Jaggala",
   wordmark: "sjaggala.github.io",
   initials: "SJ",
-  role: "AI Engineer",
-  badge: "AI Engineer · grounded in 7 years of data & BI engineering",
+  role: "Data & Analytics Engineer",
+  badge: "Data & Analytics Engineer · 7 years in enterprise data & BI, building toward AI",
   // Hero headline (two lines) + emoji
   heroLine1: "Hi, I'm Sravan",
-  heroLine2: "I build AI you can trust with your data.",
+  heroLine2: "I build the data platforms that analytics and AI run on.",
   // One-liner shown under the headline in the hero
   positioning:
-    "AI engineer building LLM applications and agents on seven years of enterprise data engineering and BI. I architected a Bosch-sponsored agent that extracts engineering data from CAD files and technical drawings, and I'm building Plainsight, a self-serve generative BI platform that turns a raw spreadsheet into trustworthy, plain-English answers. The part most model projects skip is where I focus: dependable data pipelines, rigorous evaluation, and carrying a model all the way to production.",
-  availability: "Available for full-time and consulting roles",
+    "Data and analytics engineer with seven years building enterprise data platforms and BI across retail, manufacturing, finance, and supply chain. I design dbt models and star schemas, tune warehouses that carry billions of rows, and carry reporting all the way to production. I'm now extending that foundation into AI: a Bosch-sponsored agent that extracts engineering data from CAD files and technical drawings, and Plainsight, a self-serve generative BI platform that turns a raw spreadsheet into trustworthy, plain-English answers. The part most model projects skip is where my experience lives: dependable pipelines, rigorous validation, and data people can trust.",
+  availability: "Available from January 2027 · full-time & consulting",
   location: "Chicago, IL · CT (UTC-6)", // city + timezone (per Sravan 2026-09-25); no street address / phone
   email: "sravan.jaggala@outlook.com",
   links: {

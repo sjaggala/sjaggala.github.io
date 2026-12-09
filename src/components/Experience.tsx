@@ -2,6 +2,7 @@ import { experience } from "../data/experience";
 import { type LogoTiers } from "../utils/logoHeight";
 import { useNormalizeLogos } from "../hooks/useNormalizeLogos";
 import { useReveal } from "../hooks/useReveal";
+import ResumeMenu from "./ResumeMenu";
 import "./Experience.css";
 
 const LOGO_TIERS: LogoTiers = { wide: 26, mid: 32, compact: 38 };
@@ -72,6 +73,11 @@ export default function Experience() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="xp__resume-cta reveal">
+          <p className="xp__resume-text">{experience.resumeCta}</p>
+          <ResumeMenu variant="ghost" className="xp__resume-menu" />
         </div>
 
         <div className="xp__info-grid reveal">
