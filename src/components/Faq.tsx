@@ -1,10 +1,13 @@
-import { faq } from "../data/faq";
+import { faq as defaultFaq } from "../data/faq";
 import { useReveal } from "../hooks/useReveal";
 import "./Faq.css";
 
 /* Accordion is native <details name> - the browser closes the open sibling,
-   zero JS. Mirrors sagarshah.dev's FAQ band. */
-export default function Faq() {
+   zero JS. Mirrors sagarshah.dev's FAQ band.
+   `data` is optional; defaults to the root site's content. */
+export default function Faq({
+  data: faq = defaultFaq,
+}: { data?: typeof defaultFaq } = {}) {
   useReveal();
   return (
     <section id="faq" className="faq">

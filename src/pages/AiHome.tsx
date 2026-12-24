@@ -8,7 +8,14 @@ import Experience from "../components/Experience";
 import Testimonials from "../components/Testimonials";
 import Faq from "../components/Faq";
 import Contact from "../components/Contact";
-import { aiHero, aiWhatIDo, aiWork, aiExperienceHead } from "../data/ai";
+import {
+  aiHero,
+  aiWhatIDo,
+  aiWork,
+  aiSkills,
+  aiExperienceHead,
+  aiFaq,
+} from "../data/ai";
 
 /* AI-tailored landing (/ai). Same design system and components as the root
    site, fed AI-first content. Linked only from the AI Engineer résumé; marked
@@ -32,10 +39,10 @@ export default function AiHome() {
       <WhatIDo data={aiWhatIDo} />
       <Work data={aiWork} />
       <DataFoundation />
-      <Skills />
+      <Skills data={aiSkills} />
       <Experience content={aiExperienceHead} />
       <Testimonials />
-      <Faq />
+      <Faq data={aiFaq} />
       <Contact />
     </div>
   );

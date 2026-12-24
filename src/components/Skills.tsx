@@ -1,9 +1,12 @@
-import { skills } from "../data/skills";
+import { skills as defaultSkills } from "../data/skills";
 import { skillGlyphs } from "../data/skillGlyphs";
 import { useReveal } from "../hooks/useReveal";
 import "./Skills.css";
 
-export default function Skills() {
+/* `data` is optional; defaults to the root site's content. */
+export default function Skills({
+  data: skills = defaultSkills,
+}: { data?: typeof defaultSkills } = {}) {
   useReveal();
   return (
     <section id="stack" className="sk">
