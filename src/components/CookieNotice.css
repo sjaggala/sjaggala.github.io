@@ -1,0 +1,54 @@
+.ckline {
+  border-top: 1px solid var(--border);
+  padding: var(--sp-4) 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.ckline__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+}
+.ckline a,
+.ckline__btn {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ckline__btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.ckline a:hover,
+.ckline__btn:hover {
+  color: var(--text);
+}
+
+.cknotice {
+  position: fixed;
+  z-index: 40;
+  left: 1rem;
+  bottom: 1rem;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: var(--sp-5);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+}
+.cknotice__text {
+  font-size: var(--fs-sm);
+}
+.cknotice__actions {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+.cknotice__actions .btn {
+  flex: 1;
+}

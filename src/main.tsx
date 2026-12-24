@@ -5,7 +5,10 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import AiHome from "./pages/AiHome";
 import PlainsightCase from "./pages/PlainsightCase";
+import { initAnalytics } from "./analytics";
 import "./styles/global.css";
+
+initAnalytics();
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
