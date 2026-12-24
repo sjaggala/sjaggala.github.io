@@ -5,18 +5,35 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Sravan Jaggala · AI Engineer</title>
+    <!-- SPA redirect restore for GitHub Pages deep links (/ai). Pairs with public/404.html.
+         Runs before the app so React Router sees the real path. -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?");
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+
+    <title>Sravan Jaggala · Data & Analytics Engineer</title>
     <meta
       name="description"
-      content="Sravan Jaggala is an AI engineer building LLM applications and agents on seven years of enterprise data engineering and BI. Architected a Bosch-sponsored engineering-data-extraction agent and is building Plainsight, a self-serve generative BI platform. UIC MS in Business Analytics (STEM)."
+      content="Sravan Jaggala is a data and analytics engineer with seven years building enterprise data platforms and BI across retail, manufacturing, finance, and supply chain: dbt modeling, star schemas, warehouse tuning, and reporting carried to production. Now extending that foundation into AI with a Bosch-sponsored engineering-data agent and Plainsight, a self-serve generative BI platform. UIC MS in Business Analytics (STEM)."
     />
 
     <!-- Open Graph / social preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sravan Jaggala · AI Engineer" />
+    <meta property="og:title" content="Sravan Jaggala · Data & Analytics Engineer" />
     <meta
       property="og:description"
-      content="AI engineer grounded in 7 years of data engineering and BI: LLM apps and agents, RAG and text-to-SQL, rigorous evaluation, and models carried to production."
+      content="Data and analytics engineer with seven years in enterprise data engineering and BI: dbt, star schemas, warehouse tuning, embedded and conversational BI. Building toward AI with a Bosch-sponsored data agent and Plainsight, a self-serve generative BI platform."
     />
     <meta name="twitter:card" content="summary" />
 
@@ -31,5 +48,9 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Cloudflare Web Analytics (cookieless, privacy-friendly) -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "64616eed392245588ba4ec1a120efabf"}'></script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

@@ -6,15 +6,15 @@ export const site = {
   name: "Sravan Jaggala",
   wordmark: "sjaggala.github.io",
   initials: "SJ",
-  role: "AI Engineer",
-  badge: "AI Engineer · grounded in 7 years of data & BI engineering",
+  role: "Data & Analytics Engineer",
+  badge: "Data & Analytics Engineer · 7 years in enterprise data & BI, now building AI",
   // Hero headline (two lines) + emoji
   heroLine1: "Hi, I'm Sravan",
   heroLine2: "I build AI you can trust with your data.",
   // One-liner shown under the headline in the hero
   positioning:
-    "AI engineer building LLM applications and agents on seven years of enterprise data engineering and BI. I architected a Bosch-sponsored agent that extracts engineering data from CAD files and technical drawings, and I'm building Plainsight, a self-serve generative BI platform that turns a raw spreadsheet into trustworthy, plain-English answers. The part most model projects skip is where I focus: dependable data pipelines, rigorous evaluation, and carrying a model all the way to production.",
-  availability: "Available for full-time and consulting roles",
+    "For seven years I built the enterprise data platforms behind other people's decisions: dbt models and star schemas, warehouses tuned to billions of rows, and reporting carried all the way to production across retail, manufacturing, finance, and supply chain. What I learned there is the thing most AI projects get wrong, that a model is only as trustworthy as the data and the pipeline underneath it. That is the problem I build on now. With Plainsight, a self-serve generative BI platform, I turn a raw spreadsheet into plain-English answers a business can actually trust, and with a Bosch-sponsored agent I pull structured engineering data out of CAD files and technical drawings that used to take an expert to read. The data engineering is not something I left behind to work on AI; it is exactly what makes the AI I build hold up.",
+  availability: "Available from January 2027 · full-time & consulting",
   location: "Chicago, IL · CT (UTC-6)", // city + timezone (per Sravan 2026-09-25); no street address / phone
   email: "sravan.jaggala@outlook.com",
   links: {

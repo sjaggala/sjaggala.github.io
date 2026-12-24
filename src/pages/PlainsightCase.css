@@ -1,0 +1,202 @@
+.pcase {
+  padding: var(--sp-8) 0 var(--sp-9);
+}
+.pcase__inner {
+  max-width: 760px;
+}
+.pcase__back {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--dur) var(--ease);
+}
+.pcase__back:hover {
+  color: var(--text);
+}
+
+/* Header */
+.pcase__head {
+  margin-top: var(--sp-6);
+}
+.pcase__status {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 0.3rem 0.75rem;
+}
+.pcase__title {
+  margin-top: var(--sp-4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 1.6rem + 3vw, 3.25rem);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.02;
+  color: var(--text);
+}
+.pcase__tagline {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+.pcase__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+}
+.pcase__chip {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 0.3rem 0.6rem;
+}
+
+/* Hero visual */
+.pcase__visual {
+  margin-top: var(--sp-7);
+}
+.pcase__shot {
+  padding: var(--sp-4);
+  background: var(--bg);
+}
+
+/* Sections */
+.pcase__section {
+  margin-top: var(--sp-8);
+}
+.pcase__h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  margin-bottom: var(--sp-4);
+}
+.pcase__section p {
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 var(--sp-3);
+}
+.pcase__lede {
+  color: var(--text) !important;
+  font-weight: 500;
+}
+
+/* Numbered pipeline */
+.pcase__pipeline {
+  list-style: none;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  counter-reset: pipe;
+  display: grid;
+  gap: var(--sp-4);
+}
+.pcase__pipe {
+  counter-increment: pipe;
+  position: relative;
+  padding-left: 2.75rem;
+}
+.pcase__pipe::before {
+  content: counter(pipe);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.pcase__pipe-step {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.pcase__pipe-body {
+  display: block;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Trust / decisions list */
+.pcase__list {
+  list-style: none;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-5);
+}
+.pcase__item {
+  padding-left: var(--sp-4);
+  border-left: 2px solid var(--accent);
+}
+.pcase__item-head {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 0.3rem;
+}
+.pcase__item-body {
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0 !important;
+}
+
+/* Roadmap */
+.pcase__roadmap {
+  list-style: none;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-4);
+}
+.pcase__road {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+}
+.pcase__road-phase {
+  font-weight: 600;
+  color: var(--text);
+}
+.pcase__road-body {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.pcase__foot {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .pcase__road {
+    grid-template-columns: 160px 1fr;
+    gap: var(--sp-4);
+    align-items: baseline;
+  }
+}

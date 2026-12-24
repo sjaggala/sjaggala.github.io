@@ -4,8 +4,23 @@ import TrustBar from "./TrustBar";
 import { useContactModal } from "./ContactModal";
 import "./Hero.css";
 
-export default function Hero() {
+/* Hero content is overridable so the AI landing (/ai) can reuse this component
+   with its own headline/story while the root site keeps site.ts defaults. */
+export type HeroContent = {
+  badge?: string;
+  heroLine1?: string;
+  heroLine2?: string;
+  positioning?: string;
+  availability?: string;
+};
+
+export default function Hero({ content = {} }: { content?: HeroContent }) {
   const openContact = useContactModal();
+  const badge = content.badge ?? site.badge;
+  const heroLine1 = content.heroLine1 ?? site.heroLine1;
+  const heroLine2 = content.heroLine2 ?? site.heroLine2;
+  const positioning = content.positioning ?? site.positioning;
+  const availability = content.availability ?? site.availability;
   return (
     <section className="hero" id="top">
       <div className="container hero__inner">
@@ -18,20 +33,20 @@ export default function Hero() {
               width={36}
               height={36}
             />
-            <span className="hero__badge">{site.badge}</span>
+            <span className="hero__badge">{badge}</span>
           </div>
 
           <h1 className="hero__title">
             <span className="hero__l1">
-              {site.heroLine1}{" "}
+              {heroLine1}{" "}
               <span className="hero__wave" aria-hidden="true">
                 👋
               </span>
             </span>
-            <span className="hero__l2">{site.heroLine2}</span>
+            <span className="hero__l2">{heroLine2}</span>
           </h1>
 
-          <p className="hero__lead">{site.positioning}</p>
+          <p className="hero__lead">{positioning}</p>
 
           <div className="hero__actions">
             <button type="button" onClick={openContact} className="btn">
@@ -52,7 +67,7 @@ export default function Hero() {
             </span>
             <span className="hero__avail">
               <span className="hero__dot" aria-hidden="true" />
-              {site.availability}
+              {availability}
             </span>
           </div>
 

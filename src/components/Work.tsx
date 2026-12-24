@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { BrowserFrame } from "./BrowserFrame";
 import { work, type Project } from "../data/work";
 import { useReveal } from "../hooks/useReveal";
@@ -502,7 +503,7 @@ function PsSpark() {
     </svg>
   );
 }
-function PlainsightMock() {
+export function PlainsightMock() {
   const maps: { raw: string; name: string; warn?: boolean }[] = [
     { raw: "order_dt", name: "Order Date" },
     { raw: "rev_usd", name: "Revenue (sum)" },
@@ -742,20 +743,21 @@ function Visual({ v }: { v: Project["visual"] }) {
 }
 
 function ProjectCard({ project, wide }: { project: Project; wide?: boolean }) {
+  const isExternal = project.href?.startsWith("http");
   const link = project.noLink ? null : project.locked ? (
     <span className="work__link is-disabled" aria-disabled="true">
       {project.linkLabel}
     </span>
-  ) : (
-    <a
-      className="work__link"
-      href={project.href ?? "#"}
-      target={project.href?.startsWith("http") ? "_blank" : undefined}
-      rel="noreferrer"
-    >
+  ) : isExternal ? (
+    <a className="work__link" href={project.href ?? "#"} target="_blank" rel="noreferrer">
       {project.linkLabel}
       <Arrow />
     </a>
+  ) : (
+    <Link className="work__link" to={project.href ?? "#"}>
+      {project.linkLabel}
+      <Arrow />
+    </Link>
   );
 
   const shot = (
@@ -828,24 +830,24 @@ function Arrow() {
   );
 }
 
-export default function Work() {
+export default function Work({ data = work }: { data?: typeof work }) {
   useReveal();
   return (
     <section id="work" className="work">
       <div className="container">
         <div className="work__head reveal">
-          <span className="eyebrow">{work.eyebrow}</span>
-          <h2 className="work__title">{work.heading}</h2>
-          <p className="work__lead">{work.subhead}</p>
+          <span className="eyebrow">{data.eyebrow}</span>
+          <h2 className="work__title">{data.heading}</h2>
+          <p className="work__lead">{data.subhead}</p>
         </div>
 
         <div className="work__grid">
-          {work.flagships.map((p) => (
+          {data.flagships.map((p) => (
             <div key={p.id} className="work__cell work__cell--wide reveal">
               <ProjectCard project={p} wide />
             </div>
           ))}
-          {work.more.map((p, i) => (
+          {data.more.map((p, i) => (
             <div key={p.id} className="work__cell reveal" style={{ transitionDelay: `${i * 80}ms` }}>
               <ProjectCard project={p} />
             </div>

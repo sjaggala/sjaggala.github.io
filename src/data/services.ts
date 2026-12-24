@@ -15,7 +15,7 @@ export const whatIDo: {
   eyebrow: "What I do",
   heading: "What I bring to a team.",
   subhead:
-    "An AI engineer who can build the model and the data platform under it. Hand me an agent, a pipeline, or the semantic layer and reports on top.",
+    "A data and analytics engineer moving into AI who builds the model and the trustworthy data platform underneath it. Hand me an agent, a pipeline, or the semantic layer and reports on top.",
   items: [
     {
       id: "ai",
