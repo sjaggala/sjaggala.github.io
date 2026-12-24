@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import NavBar from "./NavBar";
+import CookieNotice from "./CookieNotice";
 import { ContactModalProvider } from "./ContactModal";
 
 export default function Layout() {
@@ -12,6 +13,7 @@ export default function Layout() {
       <main id="main">
         <Outlet />
       </main>
+      <CookieNotice />
     </ContactModalProvider>
   );
 }
