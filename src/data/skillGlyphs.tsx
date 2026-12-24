@@ -140,6 +140,14 @@ export const skillGlyphs: Record<string, ReactElement> = {
     </svg>
   ),
 
+  /* Evaluation harness - scored checklist (one pass, one fail) */
+  evaluation: (
+    <svg {...base}>
+      <rect x="4" y="3.5" width="16" height="17" rx="2" />
+      <path d="M7.5 8.8l1.3 1.3 2.4-2.6M14 9h2.8M7.8 14.2l2.8 2.8M10.6 14.2l-2.8 2.8M14 15.6h2.8" />
+    </svg>
+  ),
+
   /* LLM APIs / generative AI - sparkles */
   llm: (
     <svg {...base}>

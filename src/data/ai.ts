@@ -6,7 +6,9 @@
    ============================================================ */
 import type { HeroContent } from "../components/Hero";
 import type { ExperienceHead } from "../components/Experience";
+import { faq } from "./faq";
 import { whatIDo } from "./services";
+import { skills, type SkillItem } from "./skills";
 import { work } from "./work";
 
 /* Hero: leads with AI Engineer here (the whole page is AI-targeted and only
@@ -69,4 +71,130 @@ export const aiExperienceHead: ExperienceHead = {
   heading: "Seven years building the systems AI depends on.",
   subhead:
     "Enterprise data platforms, governed pipelines, and BI across retail, manufacturing, finance, and supply chain: the engineering foundation under trustworthy AI. The full story is in the résumé.",
+};
+
+/* Skills: same tools as skills.ts, regrouped AI-first with data and BI as the
+   foundation. Icons come from skills.ts by name, so there is one source. */
+const skillByName = new Map(
+  skills.groups.flatMap((g) => g.items).map((item) => [item.name, item])
+);
+const pick = (...names: string[]): SkillItem[] =>
+  names.map((name) => {
+    const item = skillByName.get(name);
+    if (!item) throw new Error(`aiSkills: "${name}" is not in skills.ts`);
+    return item;
+  });
+
+export const aiSkills: typeof skills = {
+  eyebrow: "Toolkit",
+  heading: "The tools I build AI with.",
+  subhead:
+    "LLM systems first, with the data engineering and BI that keep them honest underneath.",
+  groups: [
+    {
+      id: "llm",
+      title: "LLM systems",
+      descriptor: "What I'm building now.",
+      items: [
+        ...pick("LangChain", "RAG & text-to-SQL"),
+        { name: "Evaluation harnesses", glyph: "evaluation" },
+        ...pick(
+          "LLM apps & agents",
+          "Prompt & context engineering",
+          "Multimodal / VLMs"
+        ),
+      ],
+    },
+    {
+      id: "ml-app",
+      title: "ML & application stack",
+      descriptor: "What I build the systems with.",
+      items: pick(
+        "Python",
+        "PyTorch",
+        "scikit-learn",
+        "FastAPI",
+        "DuckDB",
+        "React",
+        "TypeScript",
+        "Streamlit",
+        "R"
+      ),
+    },
+    {
+      id: "de",
+      title: "Data engineering",
+      descriptor: "The foundation: pipelines, modeling, and trust.",
+      items: pick(
+        "dbt",
+        "Microsoft Fabric",
+        "PySpark",
+        "Azure Data Factory",
+        "Power Query"
+      ),
+    },
+    {
+      id: "db",
+      title: "Databases",
+      descriptor: "Modeling and querying at scale.",
+      items: pick(
+        "SQL Server",
+        "Oracle",
+        "Snowflake",
+        "BigQuery",
+        "SAP HANA",
+        "T-SQL"
+      ),
+    },
+    {
+      id: "bi",
+      title: "BI & semantic modeling",
+      descriptor: "The governed layer AI answers depend on.",
+      items: pick(
+        "Power BI",
+        "DAX",
+        "Tabular Editor",
+        "DAX Studio",
+        "Tableau",
+        "Copilot & Q&A",
+        "Paginated / SSRS"
+      ),
+    },
+    {
+      id: "cloud",
+      title: "Cloud, platform & DevOps",
+      descriptor: "Shipping, securing, and automating.",
+      items: pick(
+        "Azure",
+        "Azure DevOps",
+        "Docker",
+        "Git",
+        "CI/CD pipelines",
+        "Power BI Service admin",
+        "Data gateways",
+        "PowerShell"
+      ),
+    },
+  ],
+};
+
+/* FAQ: two AI-specific entries first, then the shared questions unchanged.
+   Plainsight's trust layer is still in progress, hence "is designed to". */
+export const aiFaq: typeof faq = {
+  ...faq,
+  items: [
+    {
+      id: "llm-evaluation",
+      question: "How do you evaluate LLM output?",
+      answer:
+        "Against ground truth, not by how good an answer sounds. On the Bosch-sponsored capstone I led evaluation, scoring extracted values against public NIST drawings and sponsor-provided ground truth, and checking the scoring itself so a dropped hard case could not flatter the result. In Plainsight, every answer is designed to show its SQL or Python, state its assumptions, and run reconciliation checks, so a person can verify the number. When a question is ambiguous, it should ask instead of guessing.",
+    },
+    {
+      id: "data-for-ai",
+      question: "Why does data engineering matter for trustworthy AI?",
+      answer:
+        "Because a model is only as trustworthy as the data and pipeline underneath it. If a metric is defined two ways or a load silently drops rows, an LLM will give you a fluent wrong answer. I spent seven years on that layer: tested dbt models, governed semantic models, and reconciliation checks validated within 0.01% of source before a cutover. I build AI on the same discipline, with defined metrics, read-only queries, and checks that can fail loudly.",
+    },
+    ...faq.items,
+  ],
 };
