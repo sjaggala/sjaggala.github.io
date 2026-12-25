@@ -21,6 +21,11 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/sravan-jaggala/",
     github: "https://github.com/sjaggala",
   },
+  // Résumé downloads are hidden while the résumés are being revised. To bring
+  // them back: add current PDFs to /public under the href names below, then
+  // set showResumes to true. The menu and the résumé mentions in the
+  // Experience intros return together.
+  showResumes: false as boolean,
   // Résumé PDFs live in /public. The nav button opens a dropdown so recruiters
   // pick the version that matches the role. AI Engineer is first (matches hero).
   resumeLabel: "Download résumé",

@@ -88,7 +88,7 @@ export default function NavBar() {
 
         {/* Right side: résumé text-link + Let's talk button + hamburger */}
         <div className="nav__right">
-          <ResumeMenu variant="link" className="nav__cv" />
+          {site.showResumes && <ResumeMenu variant="link" className="nav__cv" />}
           <a className="btn nav__talk" href="#contact">
             Contact
           </a>
@@ -115,7 +115,9 @@ export default function NavBar() {
           ))}
         </ul>
         <div className="nav__mobile-cta">
-          <ResumeMenu variant="ghost" onPick={() => setOpen(false)} />
+          {site.showResumes && (
+            <ResumeMenu variant="ghost" onPick={() => setOpen(false)} />
+          )}
           <a
             className="btn"
             href="#contact"
