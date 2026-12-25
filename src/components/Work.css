@@ -212,6 +212,69 @@
   border-radius: 50%;
   background: var(--accent);
 }
+/* endorsement on a project card; matches the Testimonials cards */
+.work__quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+.work__quote-text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+.work__quote-by {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+.work__quote-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  background: #ec4899;
+  color: #171717;
+}
+.work__quote-who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+.work__quote-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text);
+}
+.work__quote-role {
+  color: var(--text-body);
+}
+.work__quote-src {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.work__quote-src:hover {
+  color: var(--text-hover);
+}
 .work__disclaimer {
   font-size: var(--fs-xs);
   line-height: 1.5;

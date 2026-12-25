@@ -1,3 +1,5 @@
+import { site } from "./site";
+
 /* Work - projects Sravan has built / is building. Edit copy here. */
 export type Project = {
   id: string;
@@ -22,6 +24,14 @@ export type Project = {
   approach?: string;        // body paragraph (how it works, pillar level)
   value?: string;           // business value line
   disclaimer?: string;      // academic / NDA disclaimer, kept visible
+  testimonial?: {           // endorsement from someone on this project
+    quote: string[];        // one entry per paragraph; trimmed, never reworded
+    name: string;
+    title: string;
+    initials: string;
+    source: string;
+    href: string;
+  };
 };
 
 export const work: {
@@ -104,6 +114,19 @@ export const work: {
       ],
       disclaimer:
         "Graduate capstone (UIC MS, IDS 560), a five-person team sponsored by Bosch. Accuracy is measured against public NIST drawings and sponsor-provided ground truth; no proprietary data is shown.",
+      // Kevin Bieschke's LinkedIn recommendation, 2026-12-08. Excerpt: whole
+      // sentences, unchanged; "[…]" marks what was left out.
+      testimonial: {
+        quote: [
+          "Sravan helped develop an AI-powered solution for extracting and structuring complex engineering data, and I was incredibly impressed by what he and the team were able to accomplish. Beyond his technical abilities, what stood out to me was his curiosity, dedication, willingness to learn, and genuine enthusiasm for tackling challenging engineering problems.",
+          "[…] Sravan is someone I would gladly work with again, and I have no doubt that he will be a valuable addition to whichever organization is fortunate enough to have him.",
+        ],
+        name: "Kevin Bieschke",
+        title: "Robotics Simulation & Physical AI Specialist, Bosch",
+        initials: "KB",
+        source: "LinkedIn recommendation",
+        href: site.links.linkedin,
+      },
       linkLabel: "",
     },
   ],

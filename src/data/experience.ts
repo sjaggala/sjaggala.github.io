@@ -1,7 +1,8 @@
 /* Experience section content. Titles follow the résumé versions in
    Resume/Final Version (role-descriptive, not official HR titles, per Sravan):
    Mouri = "Lead Analytics Engineer", etc. Current role = UIC Graduate Hourly
-   (Feb 2026 - Present). Bullets show the DE/BI depth under the AI-lead hero.
+   (Feb 2026 - Present). Cards show role, company, and dates only
+   (bullets removed 2026-12-25, per Sravan).
    Voice = plain, confident, results-oriented. No em dashes. */
 import { site } from "./site";
 
@@ -17,7 +18,6 @@ export type Role = {
   via?: string; // staffing/partner arrangement, shown subtly
   client?: string; // client served while employed via a staffing partner
   current?: boolean;
-  points: string[];
 };
 
 export type Education = {
@@ -55,9 +55,6 @@ export const experience: {
       logo: "/schools/uic-lockup.png",
       logoH: 22, // wide single-line UIC lockup (circle + wordmark)
       current: true,
-      points: [
-        "Build and maintain CRM queries, datasets, and Tableau dashboards from Slate admissions data, supporting daily recruitment operations for the College of Business Administration.",
-      ],
     },
     {
       company: "Mouri Tech",
@@ -66,11 +63,6 @@ export const experience: {
       duration: "2 yrs 8 mos",
       location: "Hyderabad, India",
       logo: "/companies/MT-Home-Logo-1-1.png",
-      points: [
-        "Owned end-to-end dbt modeling across staging, conformed dimensions, and a gold star schema with Type 2 SCD, gated by reconciliation checks that validated within 0.01% of source with zero post-cutover data-trust escalations.",
-        "Tuned a six-billion-row inventory fact table with partitioning, V-Order, and OPTIMIZE, keeping Power BI and warehouse queries fast under load without triggering capacity throttling.",
-        "Led teams of two to six engineers across concurrent engagements and, in the final year, functioned as an associate manager owning delivery direction.",
-      ],
     },
     {
       company: "Blue Yonder",
@@ -79,10 +71,6 @@ export const experience: {
       duration: "10 mos",
       location: "Hyderabad, India",
       logo: "/companies/blue-yonder-logo-blue.webp",
-      points: [
-        "Delivered a secure embedded-analytics experience, integrating Power BI into an external Azure-hosted application via app registrations and REST APIs to serve external users.",
-        "Designed the Azure SQL warehouse tables and transformation logic behind the embedded datasets, implemented multi-tenant row-level security, and wrote the reconciliation tests that caught definition drift before it reached customers.",
-      ],
     },
     {
       company: "HCL Technologies",
@@ -92,11 +80,6 @@ export const experience: {
       location: "Haryana, India",
       logo: "/companies/hcltech-logo.svg",
       logoH: 15, // hcltech wordmark reads large - trim it down to match the row
-      points: [
-        "Led a platform migration from Oracle to Snowflake, re-engineering the data models as tested, version-controlled dbt models across staging, intermediate, and mart layers.",
-        "Resolved semantic conversion traps (Oracle DATE's embedded time, empty-string-as-NULL) so converted data matched source exactly, and validated the top 100 of 2,000+ legacy BIEE reports for parity.",
-        "Owned reporting end to end and administered the Power BI tenant for 250+ users, managing workspaces, gateways, and gateway clusters.",
-      ],
     },
     {
       company: "LTI Mindtree",
@@ -107,11 +90,6 @@ export const experience: {
       location: "Hyderabad, India",
       logo: "/companies/LTM-Logo.svg",
       logoH: 16, // LTI Mindtree wordmark reads large at the tier height - trim to match the row
-      points: [
-        "Designed and maintained Kimball-style dimensional models in SQL Server, giving reports one reusable foundation rather than report-specific queries.",
-        "Owned the semantic layer in SSAS Tabular and Power BI datasets, defining business measures in DAX once so metrics stayed consistent across every report.",
-        "Supported the Microsoft Power BI product for a global user base; promoted to Technical Advisor within six months and led a team of five at a 4.7+/5 CSAT.",
-      ],
     },
     {
       company: "Ness Technologies",
@@ -121,9 +99,6 @@ export const experience: {
       location: "Bangalore, India",
       logo: "/clients/ness-technologies-dark.svg",
       logoH: 46, // compact round mark reads small - bump it up to match the row
-      points: [
-        "Built SQL transformation logic and enterprise Power BI reports, learning dimensional modeling and ETL fundamentals on production systems, the start of my data career.",
-      ],
     },
   ],
   education: [

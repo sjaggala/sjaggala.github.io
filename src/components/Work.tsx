@@ -808,6 +808,33 @@ function ProjectCard({ project, wide }: { project: Project; wide?: boolean }) {
         ) : null}
       </div>
 
+      {project.testimonial ? (
+        <figure className="work__quote">
+          <blockquote className="work__quote-text">
+            {project.testimonial.quote.map((q) => (
+              <p key={q}>{q}</p>
+            ))}
+          </blockquote>
+          <figcaption className="work__quote-by">
+            <span className="work__quote-avatar" aria-hidden="true">
+              {project.testimonial.initials}
+            </span>
+            <span className="work__quote-who">
+              <span className="work__quote-name">{project.testimonial.name}</span>
+              <span className="work__quote-role">{project.testimonial.title}</span>
+              <a
+                className="work__quote-src"
+                href={project.testimonial.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {project.testimonial.source}
+              </a>
+            </span>
+          </figcaption>
+        </figure>
+      ) : null}
+
       <ul className="work__stack" role="list">
         {project.stack.map((s) => (
           <li key={s} className="work__tag">{s}</li>
