@@ -18,7 +18,10 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
           <Route path="/" element={<Home />} />
           {/* AI-tailored landing, linked only from the AI Engineer résumé. */}
           <Route path="/ai" element={<AiHome />} />
-          <Route path="/ai/plainsight" element={<PlainsightCase />} />
+          {/* One case study, two addresses: each returns to the page it was opened from,
+              so visitors to the main site are never sent to the unlisted /ai page. */}
+          <Route path="/plainsight" element={<PlainsightCase backTo="/#work" backLabel="Back to work" />} />
+          <Route path="/ai/plainsight" element={<PlainsightCase backTo="/ai#work" backLabel="Back to AI work" />} />
           {/* Future pages (about, experience, projects, dashboards, skills, contact) mount here as they ship. */}
         </Route>
       </Routes>

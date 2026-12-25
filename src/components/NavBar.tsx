@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { navItems } from "../data/nav";
 import { site } from "../data/site";
 import ResumeMenu from "./ResumeMenu";
@@ -10,6 +10,11 @@ const isHash = (to: string) => to.startsWith("#");
 export default function NavBar() {
   const [open, setOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("");
+  const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, "") || "/";
+  // The sections live on the landing pages; from a case study, link back to them.
+  const landing = path === "/ai" || path.startsWith("/ai/") ? "/ai" : "/";
+  const onLanding = path === landing;
 
   // Close the mobile sheet on Escape.
   useEffect(() => {
@@ -20,6 +25,7 @@ export default function NavBar() {
 
   // Scroll-spy: highlight the nav tab whose section is in view.
   useEffect(() => {
+    setActiveHash("");
     const ids = navItems
       .filter((i) => i.ready && isHash(i.to))
       .map((i) => i.to.slice(1));
@@ -38,7 +44,7 @@ export default function NavBar() {
     );
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Render a single nav entry (locked span / hash anchor / route link).
   const renderTab = (
@@ -58,6 +64,13 @@ export default function NavBar() {
     }
     const active = isHash(item.to) && item.to === activeHash;
     const className = `nav__tab${active ? " is-active" : ""}`;
+    if (isHash(item.to) && !onLanding) {
+      return (
+        <Link to={landing + item.to} className={className} onClick={onClick}>
+          {item.label}
+        </Link>
+      );
+    }
     return isHash(item.to) ? (
       <a href={item.to} className={className} onClick={onClick}>
         {item.label}
@@ -89,9 +102,15 @@ export default function NavBar() {
         {/* Right side: résumé text-link + Let's talk button + hamburger */}
         <div className="nav__right">
           {site.showResumes && <ResumeMenu variant="link" className="nav__cv" />}
-          <a className="btn nav__talk" href="#contact">
-            Contact
-          </a>
+          {onLanding ? (
+            <a className="btn nav__talk" href="#contact">
+              Contact
+            </a>
+          ) : (
+            <Link className="btn nav__talk" to={`${landing}#contact`}>
+              Contact
+            </Link>
+          )}
           <button
             className="nav__toggle"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -118,13 +137,19 @@ export default function NavBar() {
           {site.showResumes && (
             <ResumeMenu variant="ghost" onPick={() => setOpen(false)} />
           )}
-          <a
-            className="btn"
-            href="#contact"
-            onClick={() => setOpen(false)}
-          >
-            Contact
-          </a>
+          {onLanding ? (
+            <a className="btn" href="#contact" onClick={() => setOpen(false)}>
+              Contact
+            </a>
+          ) : (
+            <Link
+              className="btn"
+              to={`${landing}#contact`}
+              onClick={() => setOpen(false)}
+            >
+              Contact
+            </Link>
+          )}
         </div>
       </div>
     </header>
