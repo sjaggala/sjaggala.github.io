@@ -1,4 +1,4 @@
-/* Experience - bordered role cards (company badge · bullets · period),
+/* Experience - bordered role cards (company logo · role · period),
    replicated from sagarshah.dev's Experience band. Gray-50 band so the
    white cards pop, alternating against the white Work/Skills sections. */
 .xp {
@@ -107,33 +107,6 @@
 .xp__loc {
   font-size: 0.8125rem;
   color: var(--text-dim);
-}
-
-.xp__points {
-  list-style: none;
-  margin: 0.9rem 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.xp__point {
-  position: relative;
-  padding-left: 1.15rem;
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  color: var(--text-body);
-  text-wrap: pretty;
-}
-.xp__point::before {
-  content: "";
-  position: absolute;
-  left: 0.15rem;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--border-strong);
 }
 
 /* --- Education + Community info cards (2-up on desktop, stack on mobile) --- */
@@ -255,6 +228,7 @@
     grid-template-columns: 128px 1fr;
     gap: 2rem;
     padding: 2rem;
+    align-items: center;
   }
   .xp__top {
     flex-direction: row;

@@ -71,14 +71,6 @@ export default function Experience({ content }: { content?: ExperienceHead } = {
                     <span className="xp__loc">{role.location}</span>
                   </div>
                 </div>
-
-                <ul className="xp__points" role="list">
-                  {role.points.map((p, j) => (
-                    <li key={j} className="xp__point">
-                      {p}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </article>
           ))}
