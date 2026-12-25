@@ -8,6 +8,7 @@ import type { HeroContent } from "../components/Hero";
 import type { ExperienceHead } from "../components/Experience";
 import { whatIDo } from "./services";
 import { work } from "./work";
+import { site } from "./site";
 
 /* Hero: leads with AI Engineer here (the whole page is AI-targeted and only
    reached from the AI résumé), with the 7 years of data engineering as the
@@ -68,5 +69,6 @@ export const aiExperienceHead: ExperienceHead = {
   eyebrow: "Experience",
   heading: "Seven years building the systems AI depends on.",
   subhead:
-    "Enterprise data platforms, governed pipelines, and BI across retail, manufacturing, finance, and supply chain: the engineering foundation under trustworthy AI. The full story is in the résumé.",
+    "Enterprise data platforms, governed pipelines, and BI across retail, manufacturing, finance, and supply chain: the engineering foundation under trustworthy AI." +
+    (site.showResumes ? " The full story is in the résumé." : ""),
 };

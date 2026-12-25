@@ -3,6 +3,8 @@
    Mouri = "Lead Analytics Engineer", etc. Current role = UIC Graduate Hourly
    (Feb 2026 - Present). Bullets show the DE/BI depth under the AI-lead hero.
    Voice = plain, confident, results-oriented. No em dashes. */
+import { site } from "./site";
+
 export type Role = {
   company: string;
   title: string;
@@ -41,7 +43,8 @@ export const experience: {
   eyebrow: "Experience",
   heading: "Seven years behind enterprise analytics.",
   subhead:
-    "Data and BI engineering across retail, manufacturing, finance, and supply chain. The short version is below; the full story is in the résumé.",
+    "Data and BI engineering across retail, manufacturing, finance, and supply chain. The short version is below" +
+    (site.showResumes ? "; the full story is in the résumé." : "."),
   roles: [
     {
       company: "University of Illinois Chicago",
