@@ -100,7 +100,9 @@ const ROADMAP: { phase: string; body: string }[] = [
   },
 ];
 
-export default function PlainsightCase() {
+type Props = { backTo: string; backLabel: string };
+
+export default function PlainsightCase({ backTo, backLabel }: Props) {
   useReveal();
   useEffect(() => {
     document.title = "Plainsight · Case study · Sravan Jaggala";
@@ -118,8 +120,8 @@ export default function PlainsightCase() {
   return (
     <article className="pcase">
       <div className="container pcase__inner">
-        <Link to="/ai" className="pcase__back">
-          ← Back to AI work
+        <Link to={backTo} className="pcase__back">
+          ← {backLabel}
         </Link>
 
         <header className="pcase__head">
@@ -260,8 +262,8 @@ export default function PlainsightCase() {
         </section>
 
         <div className="pcase__foot reveal">
-          <Link to="/ai" className="btn btn--ghost">
-            ← Back to AI work
+          <Link to={backTo} className="btn btn--ghost">
+            ← {backLabel}
           </Link>
         </div>
       </div>

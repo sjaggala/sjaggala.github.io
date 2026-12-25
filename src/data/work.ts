@@ -50,7 +50,7 @@ export const work: {
       id: "plainsight",
       name: "Plainsight",
       domain: "plainsight.app",
-      href: null,
+      href: "/plainsight",
       status: "In progress",
       visual: "plainsight",
       description:
@@ -74,8 +74,7 @@ export const work: {
         "DuckDB",
         "Semantic layer",
       ],
-      linkLabel: "Coming soon",
-      locked: true,
+      linkLabel: "Read the case study",
     },
     {
       id: "capstone",
